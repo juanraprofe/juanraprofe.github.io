@@ -1,0 +1,441 @@
+/* --- ESTILOS GENERALES --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #000;
+}
+
+/* Corrección de scroll */
+html, body {
+    overflow-x: hidden;
+    width: 100%;
+}
+
+/* --- SISTEMA DE FONDOS (DOBLE CAPA) --- */
+.bg-layer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    
+    /* Filtro oscuro integrado */
+    filter: brightness(0.5); 
+    
+    /* Animamos la opacidad, no la imagen */
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+    
+    will-change: opacity; /* Optimización GPU */
+}
+
+/* Esta clase hace visible la capa activa */
+.bg-layer.active {
+    opacity: 1;
+    z-index: 0; /* mismo z-index que la capa inactiva */
+}
+
+
+/* --- CONTENEDOR PRINCIPAL --- */
+.container {
+    width: 100%;
+    max-width: 680px;
+    padding: 40px 20px;
+    text-align: center;
+    position: relative; /* Aseguramos que esté por encima de los fondos */
+    z-index: 1; 
+    animation: fadeIn 1s ease-out;
+}
+
+/* --- PERFIL --- */
+.profile-pic {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    /* object-fit: cover; */
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    margin-bottom: 16px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    background-image: url('imgs/cara.jpg');
+    background-size: cover;
+    display: inline-block;
+}
+
+h1 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+p.subtitle {
+    font-size: 16px;
+    opacity: 0.9;
+    margin-bottom: 12px;
+    font-weight: 400;
+}
+
+/* --- REDES SOCIALES --- */
+.social-icons {
+    /* margin-top: 20px; */
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+}
+
+.social-icons a {
+    color: rgba(255, 255, 255, 0.80); 
+    text-decoration: none;
+    font-size: 24px;
+    transition: all 0.3s ease;
+}
+
+.social-icons a:hover {
+    color: white;
+    transform: translateY(-3px);
+    opacity: 1;
+}
+
+
+
+/* --- BOTONES / ENLACES --- */
+.weblink {
+    color: inherit;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+.weblink i { margin-left: 5px; }
+
+.link-group {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.link-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    
+    /* --- EFECTO : GLASSFORM --- */
+    background-color: rgba(255, 255, 255, 0.8); 
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    color: #000000; 
+    
+    padding: 18px 20px;
+    border-radius: 25px;
+    font-weight: 600;
+    font-size: 15px;
+    
+    /* Animamos también el cambio de borde (border-radius) */
+    /* para que la transición sea más suave */
+    transition: transform 0.2s, background-color 0.2s, border-radius 0.2s ease;
+    
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    text-decoration: none;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3); /* Sombra al texto para que se lea bien */
+}
+
+/* Animaciones Botones */
+.link-btn:hover {
+    background-color: rgba(255, 255, 255, 0.9);
+    transform: scale(1.02); 
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+
+}
+
+.link-btn:active {
+    /* transform: scale(0.98); */
+    opacity: 0.9;
+}
+
+/* Estilos base para el icono dentro del botón */
+.btn-icon {
+    position: absolute; /*para poder alinearlo a la izda */
+    left: 10px; 
+    width: 40px; /* Tamaño del círculo del icono */
+    height: 40px;
+    border-radius: 50%; /* Lo hace circular */
+    margin-right: 12px; /* Espacio entre el icono y el texto */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    /* Un pequeño borde blanco para destacar */
+    border: 1px solid rgba(0, 0, 0, 0.1); 
+    /* Fondo de respaldo por si no carga la imagen */
+    background-color: #eee; 
+}
+
+/* Imágenes específicas para cada botón */
+.btn-icon.erasmus {
+    background-image: url('imgs/logo_erasmus_fuengirola_cuadrado.png');
+}
+
+.btn-icon.whoisthis {
+    background-image: url('imgs/guitarrica.jpg');
+}
+
+.btn-icon.fn1    {
+    background-image: url('imgs/logo_IES_cabeza_colorines.png');
+}
+
+.btn-icon.whatsapp {
+    background-image: url('imgs/comida2.jpg');
+}
+
+
+/* --- ANIMACIÓN ENTRADA --- */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- ESTILOS PARA EL ACORDEÓN (DESPLEGABLES) --- */
+
+.expandable-wrapper {
+    width: 100%;
+}
+
+.expandable-wrapper .link-btn {
+    cursor: pointer;
+    justify-content: space-between; /* Separa texto (centro) y flecha (derecha) */
+    z-index: 2; /* Para que quede por encima del contenido al replegarse */
+}
+
+/* Cuando está ABIERTO, anulamos el escalado del 'hover' para que no "vibre" en la transformación */
+.expandable-wrapper.open .link-btn:hover {
+    transform: scale(1); /* Volvemos al tamaño original sin saltos */
+}
+
+/* Texto centrado forzado (necesario por el space-between de arriba) */
+.expandable-wrapper .btn-text {
+    position: absolute;
+    left: 0;
+    right: 0;
+    text-align: center;
+    pointer-events: none; /* Para que el clic pase a través */
+}
+
+/* La flechita rotatoria */
+.arrow-icon {
+    margin-left: auto; /* Empuja la flecha a la derecha del todo */
+    font-size: 12px;
+    transition: transform 0.3s ease;
+}
+
+/* --- EL CONTENIDO OCULTO --- */
+.hidden-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    opacity: 0; /* Opcional: para jugar con fade in */
+    transition: all 0.3s ease;
+    
+    /* Estilo GLASSMORPHISM */
+    background: rgba(255, 255, 255, 0.2); 
+    backdrop-filter: blur(10px); /* Desenfoque del fondo */
+    -webkit-backdrop-filter: blur(10px); /* Para Safari */
+    
+    border-radius: 0 0 25px 25px; /* Redondeado solo abajo */
+    width: 100%;
+    margin-top: -2px; /* Pequeño solape para evitar líneas blancas */
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-top: none; /* Quitamos borde arriba para fusionar */
+}
+
+.content-inner {
+    padding: 20px;
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: justify;
+    text-align-last: left; /* Importante: La última línea de texto se queda a la izquierda */
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+}
+
+/* --- ESTADOS ACTIVOS (CLASE "OPEN") --- */
+
+/* Cuando está abierto, quitamos el redondeo inferior del botón */
+.expandable-wrapper.open .link-btn {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    background-color: rgba(255, 255, 255, 0.8); /* Un poco más transparente al abrir */
+}
+
+/* Mostrar contenido */
+.expandable-wrapper.open .hidden-content {
+    max-height: 300px; /* Altura máxima suficiente para el texto */
+    opacity: 1;
+}
+
+/* Rotar flecha */
+.expandable-wrapper.open .arrow-icon {
+    transform: rotate(180deg);
+}
+
+/* --- FOOTER DE CIERRE --- */
+.footer-signature {
+    margin-top: 50px;
+    margin-bottom: 30px;
+    text-align: center;
+    opacity: 0.8;           
+    transition: all 0.3s ease;
+}
+
+.footer-signature:hover {
+    opacity: 1;             
+    transform: scale(1.05);
+}
+
+.signature-img {
+    height: 60px;  /* Ajusta este valor según lo grande que sea tu trazo */
+    width: auto;   /* Mantiene la proporción para que no se deforme */
+    
+    /* Sombra suave para que destaque si el fondo justo ahí es claro */
+    filter: drop-shadow(0px 2px 3px rgba(0, 0, 0, 0.5));
+}
+
+/* --- MODAL DE COMPARTIR (Overlay Oscuro) --- */
+.share-modal-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.8); /* oscurecemos fondo */
+    z-index: 1000; /* Por encima de todo */
+    
+    /* Centrado Flex */
+    display: flex;
+    align-items: flex-end; /* En móvil sale desde abajo */
+    justify-content: center;
+    
+    /* Oculto por defecto */
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    will-change: opacity;
+}
+
+/* Estado Visible */
+.share-modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* --- LA CAJA DEL MODAL --- */
+.share-modal-content {
+    background: rgba(255, 255, 255, 0.95);
+    width: 100%;
+    max-width: 500px;
+    border-radius: 20px 20px 0 0; /* Redondo solo arriba (estilo móvil) */
+    padding: 30px 20px;
+    text-align: center;
+    position: relative;
+    transform: translateY(100%); /* Empieza escondido abajo */
+    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    color: #000;
+}
+
+/* Cuando se activa, sube */
+.share-modal-overlay.active .share-modal-content {
+    transform: translateY(0);
+}
+
+/* Ajuste para PC: Que sea una ventanita flotante centrada */
+@media (min-width: 600px) {
+    .share-modal-overlay {
+        align-items: center; /* Centrado vertical */
+    }
+    .share-modal-content {
+        border-radius: 20px; /* Redondo entero */
+        transform: translateY(20px) scale(0.95); /* Efecto de entrada diferente */
+    }
+    .share-modal-overlay.active .share-modal-content {
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* --- ELEMENTOS DEL MODAL --- */
+.share-modal-content h3 {
+    margin-bottom: 25px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.close-modal-btn {
+    position: absolute;
+    top: 15px; right: 20px;
+    background: none;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: #666;
+}
+
+/* La Rejilla de Iconos */
+.share-options-grid {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.share-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: #333;
+    font-size: 12px;
+    font-weight: 500;
+    gap: 8px;
+    transition: transform 0.2s ease-out;
+    transform: translateZ(0);
+}
+
+.share-option:hover {
+    transform: translateY(-3px);
+}
+
+.share-icon-circle {
+    width: 50px; height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 22px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* Feedback de copiado */
+.copy-feedback {
+    margin-top: 15px;
+    color: #25D366;
+    font-size: 14px;
+    font-weight: 600;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+.copy-feedback.show { opacity: 1; }
